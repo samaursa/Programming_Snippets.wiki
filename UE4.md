@@ -1,0 +1,41 @@
+# Graphics
+
+## No support for *discard* 
+
+As of Sep 30, 2018 UE4 does not support the `discard` keyword when creating custom material shaders.
+
+## Loop unrolling issues in HLSL
+
+The following code (the variant of which works in `GLSL`) does not work due to the branch in the loop.
+
+```hlsl
+const float layerDepth = 1.0 / numLayers;
+
+const float2 p = viewDir.xy * heightScale;
+const float2 deltaTexCoords = p / numLayers;
+
+float2 currentTexCoords = texCoords;
+float  currentDepthMapValue = Texture2DSample(depthMap, depthMapSampler, currentTexCoords).r;
+
+for (float currentLayerDepth = 0.0; currentLayerDepth <= 1.0;)
+{
+    currentTexCoords = currentTexCoords - deltaTexCoords;
+    currentDepthMapValue = Texture2DSample(depthMap, depthMapSampler, currentTexCoords).r;
+    
+    // UE4 and/or HLSL does not like branching
+    if (currentLayerDepth >= currentDepthMapValue)
+    {
+        break;
+    }
+
+    currentLayerDepth = currentLayerDepth + layerDepth;
+}
+
+return currentTexCoords;
+```
+
+The compiler error generated is:
+> warning X3570: gradient instruction used in a loop with varying iteration, forcing loop to unroll
+> error X3511: unable to unroll loop, loop does not appear to terminate in a timely manner
+
+The **solution** is to use `SampleGrad`, however it doesn't seem to work as expected.
