@@ -40,9 +40,14 @@ The compiler error generated is:
 
 The **solution** is to use `SampleGrad`, however it doesn't seem to work as expected.
 
-## Custom node in Shader Compilation Errors
+## Custom Node in Shader Editor Compilation Errors
 > Oct 14, 2018
 
 UE4's support of their _Custom Node_ in the shader pipeline is not yet mature. Consequently, the error messages (which need to be enabled explicitly by setting `r.ShaderDevelopmentMode=1`) do not display the line number:
 
-![](images/ue4_custom_node_shader_error.png)
+![](https://github.com/samaursa/Programming_Snippets/blob/master/images/ue4_custom_node_shader_error.png)
+
+## Custom Node in Shader Editor may cause an UE4 Editor Crash
+> Oct 14, 2018
+
+If the custom node has some error in the loop, it is possible to crash the editor. This might be obvious in hindsight, however one _would_ expect the editor to run the material in a sandbox and let the user know about a faulty custom node.
