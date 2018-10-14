@@ -39,3 +39,9 @@ The compiler error generated is:
 > error X3511: unable to unroll loop, loop does not appear to terminate in a timely manner
 
 The **solution** is to use `SampleGrad`, however it doesn't seem to work as expected.
+
+## Custom node in Shader Compilation Errors
+> Oct 14, 2018
+UE4's support of their _Custom Node_ in the shader pipeline is not yet mature. Consequently, the error messages (which need to be enabled explicitly by setting `r.ShaderDevelopmentMode=1`) do not display the line number:
+
+![](images/ue4_custom_node_shader_error.png)
